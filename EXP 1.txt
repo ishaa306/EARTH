@@ -1,0 +1,39 @@
+EXP 1
+1. What is DevOps?
+DevOps is a combination of Development (Dev) and Operations (Ops).
+It is a culture, set of practices, and tools that integrates software development and IT operations to shorten the development lifecycle while delivering high-quality software continuously.
+The main goal of DevOps is to bridge the gap between developers and operations teams through automation, collaboration, and continuous feedback.
+
+2. Need for DevOps:
+Before DevOps, software teams faced issues such as long release cycles, deployment errors, and lack of coordination.
+DevOps overcomes these problems by introducing:
+* Continuous Integration and Continuous Deployment (CI/CD)
+* Faster feedback and testing cycles
+* Automated provisioning and configuration
+* Improved collaboration and visibility
+
+3. DevOps Principles:
+The core principles of DevOps are:
+PrincipleDescriptionCollaborationEncourages communication and shared responsibility between Dev and Ops.AutomationAutomates repetitive tasks such as builds, testing, and deployments.Continuous Integration (CI)Integrates code into a shared repository frequently.Continuous Delivery/Deployment (CD)Automatically delivers tested code to production.Monitoring and FeedbackTracks system performance and user experience.Security (DevSecOps)Integrates security early in the development process.
+4. DevOps Lifecycle / Phases:
+PhaseDescriptionExample ToolsPlanDefine project requirements and workflows.Jira, TrelloCodeDevelop the application.Git, GitHubBuildCompile and package the code.Maven, GradleTestValidate the application through automated testing.Selenium, JUnitReleasePrepare the software for deployment.Jenkins, GitLab CIDeployDeploy the application in different environments.Docker, KubernetesOperateManage infrastructure and configurations.Ansible, Puppet, ChefMonitorTrack performance and errors.Nagios, Prometheus, Grafana
+5. DevOps Practices:
+* Continuous Integration (CI): Developers merge code frequently to detect issues early.
+* Continuous Delivery (CD): Automated release pipeline ensures faster delivery.
+* Infrastructure as Code (IaC): Infrastructure is provisioned using scripts (e.g., Terraform, Ansible).
+* Monitoring and Logging: Tracks system health and performance metrics.
+* Microservices Architecture: Breaks applications into independent, manageable services.
+* Containerization: Uses containers like Docker to ensure consistency across environments.
+
+6. DevOps Engineer – Roles and Responsibilities:
+A DevOps Engineer acts as a bridge between development and operations teams.
+Key Responsibilities:
+1. Automate build, test, and deployment processes.
+2. Manage version control and code integration (Git, Jenkins).
+3. Implement CI/CD pipelines.
+4. Configure servers, manage containers, and deploy microservices.
+5. Monitor application and system performance.
+6. Maintain infrastructure as code using tools like Ansible or Terraform.
+7. Ensure system scalability, availability, and reliability.
+8. Integrate security practices into the development process (DevSecOps).
+

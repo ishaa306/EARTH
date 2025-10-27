@@ -1,0 +1,41 @@
+EXP 7
+GITHUB URL 
+https://github.com/naveenanimation20/PageObjectModel.git
+
+Create new item freestyle project
+This project is parameterized:
+Choice parametr name browse, choices: firefox,chrome
+String parameter: name XML suite , testing.xml 
+Git repo:https://github.com/ishaa306/PageObjectModel.git
+Save 
+Build now 
+Build is successful
+
+1. Selenium:
+Selenium is an open-source framework used for automating web browsers. It is mainly used for testing web applications across different browsers and platforms.
+2. Jenkins:
+Jenkins is an automation server that supports Continuous Integration. It helps run builds, tests, and deployments automatically whenever new code is committed.
+3. Maven:
+Maven is a build and dependency management tool used to compile Java code, download required libraries, and run test cases through defined goals.
+4. Continuous Testing:
+Continuous testing integrates automated tests within the CI/CD pipeline so that every code change is verified instantly, ensuring early detection of defects.
+5. WORKLOW
+Developer commits code ? Jenkins triggers builD       
+Maven compiles and runs Selenium tests
+Reports generated (success/failure)
+Jenkins displays results in console output and dashboard
+
+*  Install Jenkins and verify it runs on http://localhost:8080.
+*  Install Maven and configure it in Jenkins (Manage Jenkins ? Global Tool Configuration).
+*  Create a Maven project with Selenium test scripts and a valid pom.xml.
+*  Add Selenium and TestNG dependencies in pom.xml.
+*  Push the project to GitHub or keep it on the local machine.
+*  Open Jenkins ? New Item ? Maven Project.
+*  Configure Source Code Management with repository URL (Git) or local workspace.
+*  Under Build Goals, enter:
+clean test
+*  Save the job and click Build Now.
+*  Observe Jenkins console output and test execution.
+*  View Test Reports under “Latest Test Result” or in the Maven console summary.
+*  Verify that Selenium tests execute automatically each time the job runs.
+

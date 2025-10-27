@@ -1,0 +1,66 @@
+EXP 4 
+
+PART 1: Install Jenkins
+check if java is present : java -version
+if not then : sudo apt update
+              sudo apt install openjdk-21-jdk -y
+
+add jenkins repo: 
+sudo wget -O /usr/share/keyrings/jenkins-keyring.asc https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key
+dds the Long Term Support (LTS) stable release to the sources list: 
+echo "deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc]" https://pkg.jenkins.io/debian-stable binary/ | sudo tee \
+/etc/apt/sources.list.d/jenkins.list > /dev/null
+
+Install Jenkins by running:sudo apt update		
+sudo apt install jenkins -y
+sudo systemctl status jenkins
+
+to make available: sudo ufw allow 8080
+sudo ufw status
+sudo ufw enable
+
+if older ubuntu
+sudo apt-get install openjdk-11-jdk -y
+java -version
+wget -q -O - https://pkg.jenkins.io/debian-stable/jenkins.io.key | sudo apt-key add -
+sudo sh -c 'echo deb http://pkg.jenkins.io/debian-stable binary/ > /etc/apt/sources.list.d/jenkins.list'
+sudo apt-get update
+sudo apt-get install jenkins=2.387.3 -y
+
+PART 2: Unblock Jenkins
+1. Open browser ? type http://localhost:8080.
+2. Find the file initialAdminPassword at: sudo cat /var/lib/jenkins/secrets/initialAdminPassword
+OR C:\Program Files (x86)\Jenkins\secrets\initialAdminPassword
+3. Copy password ? paste in browser ? click Continue.
+4. Click Install Suggested Plugins.
+5. Create your first admin user ? click Save and Finish.
+6. Click Start Using Jenkins.
+
+PART 3: Configure Build Tools
+Add Git
+* Go to Manage Jenkins ? Global Tool Configuration ? Git
+* Enter path to Git executable (e.g., C:\Program Files\Git\bin\git.exe)
+Add Maven
+* Same section ? click Add Maven ? name it "Maven"
+* Select “Install automatically” or specify existing path
+* Save changes.
+PART 4: Create a Build Job
+1. From Jenkins Dashboard ? click New Item.
+2. Enter job name ? select Freestyle Project ? click OK.
+3. In job configuration: Build Step execute shell 
+4. echo “hello world”
+5. Click Save.
+6. Click Build Now.
+
+PART 5: Verify
+* Watch build progress in Console Output.
+* If build is successful ? a green check appears.
+* Failed build ? red cross ? read error log.
+* Artifacts (JAR/WAR) are stored inside Jenkins workspace fold
+What is Continuous Integration (CI)?
+Continuous Integration means developers frequently merge their code changes into a shared repository (like Git).
+Each time new code is pushed, an automated build and test process runs to:Detect errors early, Ensure code integrates correctly, Deliver working builds continuously.
+What is Jenkins?
+Jenkins is an open-source automation server used for building, testing, and deploying software in CI/CD pipelines.
+
+

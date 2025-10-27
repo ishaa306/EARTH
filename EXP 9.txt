@@ -1,0 +1,34 @@
+EXP 9
+1. Docker Overview:
+Docker allows developers to package applications and their dependencies into portable containers.
+A Dockerfile automates the process of building these images by defining all the commands that would otherwise be executed manually.
+2. What is a Dockerfile?
+A Dockerfile is a simple text file containing step-by-step instructions to create a Docker image.
+Each instruction in the Dockerfile adds a new layer to the image, which improves efficiency and reusability.
+3. Working Principle:
+When the docker build command is executed, Docker reads the Dockerfile, executes each instruction sequentially, and builds an image.
+The resulting image can then be launched as a container using the docker run command.
+4. Build Context:
+The build context refers to the set of files located in the specified directory or repository that Docker uses during image creation.
+STEPS (EASY TO REMEMBER)
+1. Create a project directory
+2. mkdir webapp && cd webapp
+3. Create a simple web application file
+Example: index.html
+4. <h1>Hello from Docker Web App</h1>
+5. Create a Dockerfile
+6. FROM nginx:latest
+7. COPY . /usr/share/nginx/html
+8. EXPOSE 80
+9. Build the Docker image
+10. docker build -t webapp:1.0 .
+11. Verify the image
+12. docker images
+13. Run the container
+14. docker run -d -p 8080:80 webapp:1.0
+15. Test in browser
+Visit http://localhost:8080 to view your web application.
+16. Stop and remove container (optional)
+17. docker stop <container_id>
+docker rm <container_id>
+

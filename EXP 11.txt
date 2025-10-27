@@ -1,0 +1,51 @@
+EXP 11
+1. Configuration Management:
+Configuration management is the process of maintaining computer systems and software in a known, consistent state. It helps automate repetitive administrative tasks such as installing packages, configuring servers, and updating systems across multiple nodes.
+Tools like Puppet, Chef, and Ansible simplify configuration management by enabling infrastructure as code.
+
+2. Puppet Overview:
+Puppet is an open-source configuration management tool that automates the deployment, configuration, and management of servers. It is written in Ruby and uses its own Domain Specific Language (DSL) to define system states declaratively.
+Puppet can operate in two ways:
+* Open Source Puppet – Free, community edition.
+* Puppet Enterprise – Paid edition with advanced features like GUI, RBAC, and APIs.
+
+3. Puppet Programming Paradigm:
+Puppet uses a declarative approach — you specify what state you want, not how to achieve it.
+Example: You declare that a package must be installed or a file should exist, and Puppet ensures that it happens automatically.
+
+4. Deployment Models:
+* Push-based Model: Master pushes configurations to agents (e.g., Ansible).
+* Pull-based Model: Agents pull configurations from the master periodically (e.g., Puppet, Chef).
+
+5. Puppet Master–Agent Communication:
+1. Facts Collection: Agent sends system information to Master.
+2. Catalog Compilation: Master creates configuration catalog based on the facts.
+3. Configuration Application: Agent applies catalog changes locally.
+4. Reporting: Agent reports the status back to Master.
+5. STEPS (EASY TO REMEMBER)
+6. 1. Create a Puppet Manifest
+7. Create a new file named demontp.pp:
+8. nano demontp.pp
+9. 2. Define a Class
+10. Write the following Puppet code inside the file:
+11. class ntpconfig {
+12.   file { '/etc/ntp.conf':
+13.     ensure  => 'present',
+14.     content => "server 0.centos.pool.ntp.org iburst\n",
+15.   }
+16. }
+17. 3. Declare the Class
+18. Add this line at the end of the file:
+19. include ntpconfig
+20. 4. Validate the Puppet Code
+21. puppet parser validate demontp.pp
+22. 5. Perform a Dry Run (Test Mode)
+23. puppet apply demontp.pp --noop
+24. 6. Apply the Configuration
+25. puppet apply demontp.pp
+26. 7. Verify the Changes
+27. Check if the NTP configuration file is created:
+28. ls -l /etc/ntp.conf
+29. Check NTP service status:
+30. systemctl status ntpd
+

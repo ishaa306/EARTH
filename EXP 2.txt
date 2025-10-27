@@ -1,0 +1,35 @@
+EXP 2
+sudo apt-get install git –y
+git –version
+git config --global user.name "ishaa306"
+git config --global user.email amishudj@gmail.com
+git config --list
+mkdir myproject
+cd myproject
+git init
+echo "Welcome to Git" > readme.txt
+git add readme.txt
+git commit -m "Initial commit"
+Create a GitHub Account
+Go to https://github.com ? Sign up ? Verify your email ? Create a new repository (e.g., myproject).
+git remote add origin https://github.com/ishaa306/myproject.git
+git push -u origin master
+echo "Second line added" >> readme.txt
+git add readme.txt
+git commit -m "Updated readme file"
+git push
+git clone https://github.com/yourusername/devops-exp1.git
+git pull origin main
+
+
+1. What is Version Control System (VCS)?
+A Version Control System is a tool that records changes to files over time so that you can recall specific versions later.
+2.  What is Source Code Management (SCM)?
+SCM is a process of tracking, managing, and controlling changes in software code.
+It helps in maintaining code consistency, enabling teamwork, and rolling back to previous versions if needed.
+3. What is Git?
+Git is an open-source distributed version control system created by Linus Torvalds in 2005.
+Each developer’s working copy of the code is a complete repository with full history and version tracking.
+4. What is GitHub?
+GitHub is a web-based hosting platform for Git repositories.
+It provides a collaborative environment for developers to manage projects, track issues, and review code online.

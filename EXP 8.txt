@@ -1,0 +1,62 @@
+EXP 8
+sudo apt-get update
+sudo apt-get install ./docker-desktop-amd64.deb
+sudo systemctl start docker
+sudo systemctl enable docker
+docker ps
+docker run docker/whalesay cowsay Hello everyone
+docker search apache
+docker search reddis
+docker stats
+docker network ls 
+docker inspect
+docker system df
+docker inf0
+1. Docker Overview:
+Docker is an open-source platform that automates the deployment of applications inside lightweight, portable containers. Containers package code, runtime, and dependencies together, enabling applications to run reliably across environments.
+2. Docker Architecture:
+Docker follows a client–server model consisting of:
+* Docker Client: The interface used to issue commands (docker run, docker ps, etc.).
+* Docker Daemon (dockerd): The background process that builds, runs, and manages containers.
+* Docker Host: The machine where the Docker daemon and containers run.
+* Docker Registry: Stores Docker images (e.g., Docker Hub, private registry).
+* Docker Images: Read-only templates used to create containers.
+* Docker Containers: Running instances of images that contain applications.
+3. Container Lifecycle:
+1. Create – Container is defined but not running.
+2. Start/Run – Container is launched and executing.
+3. Pause/Stop – Processes inside container are paused or terminated.
+4. Restart – Container restarts with same configuration.
+5. Remove – Container is deleted permanently.
+
+STEPS 
+1. Install Docker
+On Ubuntu: sudo apt update
+sudo apt install docker.io -y
+docker –version
+
+*  Verify Docker service
+sudo systemctl status docker
+*  Check available images and containers
+docker images
+docker ps -a
+*  Pull an image from Docker Hub
+docker pull ubuntu
+*  Run a container
+docker run -it ubuntu /bin/bash
+*  List running containers
+docker ps
+*  Stop, restart, and remove containers
+docker stop <container_id>
+docker start <container_id>
+docker rm <container_id>
+*  Remove an image
+docker rmi <image_id>
+*  Build a custom image (optional)
+* Create a simple Dockerfile and build it:
+* docker build -t myimage:v1 .
+*  Check container logs or enter container
+docker logs <container_id>
+docker exec -it <container_id> /bin/bash
+
+

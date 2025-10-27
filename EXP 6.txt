@@ -1,0 +1,36 @@
+EXP 6 
+Go to manage Jenkins 
+Security then agents and then random 
+
+Then go to nodes … create new node …permanengt agent ..save 
+Give all information needed
+STEPS 
+1. Open Jenkins Dashboard.
+2. Go to Manage Jenkins ? Manage Nodes and Clouds.
+3. Click New Node ? Enter name ? Choose “Permanent Agent.”
+4. Configure:
+o Remote root directory (path on slave system)
+o Labels (to group slaves)
+o Usage (decide when Master should send jobs)
+5. Select Launch method:
+o Usually “Launch agent via SSH” or “Launch agent via Java Web Start (JNLP)”.
+6. Enter Slave’s host IP, credentials, and port.
+7. Save configuration ? Jenkins connects to the Slave.
+8. Verify connection ? Node appears as Online.
+9. Assign jobs to the Slave by using its label in your build configuration.
+10. Run a build ? Observe that the job executes on the Slave machine.
+
+Roemote rot directory is creat a folder on desktop with name saev_ws and give it location in root directory 
+1. What is Jenkins Master–Slave Architecture?
+When you have many builds running or large projects, a single Jenkins server (Master) might not handle all jobs efficiently.
+So, Jenkins supports a Distributed Build Architecture — known as the Master–Slave (or Master–Agent) model.
+* Jenkins Master:
+o Controls all jobs, scheduling, and monitoring.
+o Distributes workloads to connected Slave machines.
+o Stores configurations, plugins, and builds.
+* Jenkins Slave (Agent):
+o Executes the actual build tasks sent by the Master.
+o Can run on different OS, hardware, or cloud instances.
+o Communicates with Master over SSH or JNLP (Java Network Launch Protocol).
+This way, Jenkins can handle parallel builds, balance the load, and use multiple environments for testing (like Linux, Windows, etc.).
+

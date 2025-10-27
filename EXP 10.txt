@@ -1,0 +1,52 @@
+EXP 10
+1. Configuration Management:
+Configuration Management ensures that computer systems and software remain in a consistent, known, and desired state. It automates tasks such as installing software, configuring servers, managing files, and maintaining system updates.
+Traditional manual configuration becomes error-prone and inefficient in large environments. Tools like Puppet, Chef, and Ansible simplify and automate this process.
+
+2. Puppet Overview:
+Puppet is an open-source configuration management and provisioning tool written in Ruby. It automates the management of servers by defining configurations as code using its Domain-Specific Language (DSL).
+It follows a Pull-based Deployment Model — where agents periodically connect to the master to check for updates and pull the required configuration.
+STEPS (EASY TO REMEMBER)
+On Puppet Master:
+1. Update system packages:
+2. sudo apt update
+3. Install Puppet Master:
+4. sudo apt install puppetmaster -y
+5. Start and enable the Puppet service:
+6. sudo systemctl start puppetmaster
+7. sudo systemctl enable puppetmaster
+8. Configure /etc/puppet/puppet.conf (optional for domain setup).
+
+On Puppet Agent:
+1. Update system packages:
+2. sudo apt update
+3. Install Puppet Agent:
+4. sudo apt install puppet -y
+5. Edit /etc/puppet/puppet.conf to set the master’s hostname:
+6. [agent]
+7. server = puppetmaster.example.com
+8. Start the agent:
+9. sudo systemctl start puppet
+10. sudo systemctl enable puppet
+
+Exchanging Certificates:
+1. From the Agent, request certificate signing:
+2. sudo puppet agent --test
+3. On the Master, list and sign the pending certificate:
+4. sudo puppet cert list
+5. sudo puppet cert sign <agent_hostname>
+6. Verify successful connection between master and agent:
+7. sudo puppet agent --test
+
+Creating a Simple Manifest:
+1. On Master, create a manifest file:
+2. sudo nano /etc/puppet/manifests/site.pp
+3. Add configuration (example):
+4. file { '/tmp/hello.txt':
+5.   ensure  => 'present',
+6.   content => "Hello from Puppet Master!\n",
+7. }
+8. Run agent to apply configuration:
+9. sudo puppet agent --test
+10. Verify /tmp/hello.txt file is created on the Agent node.
+

@@ -1,0 +1,58 @@
+EXP 5
+Pipleline steps 
+New item 
+Give name 
+Selecrt pipeline
+Select pipeline script 
+Bydefualt hello world script 
+Save 
+Build now 
+
+For maven search sample maven project on google github 
+
+KEY CONCEPTS
+* Continuous Integration (CI): Frequent integration of code into a shared repository using automation tools.
+* Maven: A build tool that manages dependencies, compiles code, and creates .war packages.
+* Jenkins Pipeline: A set of automated steps (stages) that define the CI/CD process.
+* Tomcat Server: A web application server used to deploy and run Java-based web apps.
+* Deployment Automation: Reduces manual errors and ensures faster, reliable releases.
+
+STEPS (easy to remember)
+1. Install Jenkins, Maven, and Tomcat.
+2. Create a sample Maven project (mvn archetype:generate).
+3. Push code to GitHub repository.
+4. Create a Jenkins Pipeline job.
+5. Add your GitHub repo in Jenkins job.
+6. Write a Jenkinsfile with build, test, and deploy stages.
+7. Configure Tomcat credentials in Jenkins.
+8. Run the pipeline and verify deployment in the browser.
+
+
+Write Jenkinsfile (Pipeline Script)
+Create a file in your repo named Jenkinsfile
+with the following sample code 
+pipeline {
+    agent any
+
+    tools {
+        // Install the Maven version configured as "M3" and add it to the path.
+        maven "Maven3"
+    }
+
+    stages {
+        stage('Build') {
+            steps {
+                // Get some code from a GitHub repository
+                git 'https://github.com/ishaa306/simple-java-maven-app.git'
+
+             
+            }
+
+            
+        }
+    }
+}
+
+
+
+

@@ -1,0 +1,22 @@
+EXP 3	 
+Git is a distributed version control system that helps manage source code history efficiently.
+Each developer has a complete copy of the repository with full version history.
+Git allows easy branching, merging, and collaboration.
+git --version
+mkdir git-demo
+cd git-demo
+git init
+echo "Hello DevOps" > file1.txt
+git add file1.txt
+git commit -m "Initial commit"
+git status
+git log –oneline
+git branch newfeature
+git checkout newfeature
+git checkout master
+git merge newfeature
+git remote add origin https://github.com/isha/git-demo.git
+git push -u origin master
+git pull origin master
+git clone https://github.com/isha/sample-repo.git
+
